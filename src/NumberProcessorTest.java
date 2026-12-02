@@ -16,3 +16,21 @@ class NumberProcessorTest {
         int[] input = {2, 4};
         assertEquals(6, processor.sumPositiveEvens(input));
     }
+// --- Giải quyết Issue #2: Path Coverage ---
+    @Test
+    void testSumPositiveEvens_EmptyArray() {
+        int[] input = {};
+        assertEquals(0, processor.sumPositiveEvens(input));
+    }
+
+    @Test
+    void testSumPositiveEvens_NoPositiveEvens() {
+        int[] input = {-2, 0, 1, 3, -5};
+        assertEquals(0, processor.sumPositiveEvens(input));
+    }
+
+    @Test
+    void testSumPositiveEvens_MixedNumbers() {
+        int[] input = {-2, 1, 2, 3, 4};
+        assertEquals(6, processor.sumPositiveEvens(input));
+    }
